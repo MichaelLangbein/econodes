@@ -345,6 +345,88 @@ export function buildGoodsMarketModel(): Graph {
     value: 0,
     kind: 'standard' as const,
   };
+  const inflation = { id: 37, x: 0.08, y: 0.18, label: 'Inflation', value: 0, kind: 'standard' as const };
+  const centralBankInterest = {
+    id: 38,
+    x: 0.08,
+    y: 0.34,
+    label: 'Central bank interest',
+    value: 0,
+    kind: 'standard' as const,
+  };
+  const demandForEuro = { id: 39, x: 0.82, y: 0.2, label: 'Demand for €', value: 0, kind: 'standard' as const };
+  const exchangeRate = {
+    id: 40,
+    x: 0.9,
+    y: 0.38,
+    label: 'Exchange rate = #€ / foreign currency',
+    value: 100,
+    kind: 'standard' as const,
+  };
+  const bondDemand = {
+    id: 41,
+    x: 0.94,
+    y: 0.54,
+    label: 'Demand for government bonds',
+    value: 0,
+    kind: 'standard' as const,
+  };
+  const bondSupply = {
+    id: 42,
+    x: 0.78,
+    y: 0.58,
+    label: 'Supply of government bonds',
+    value: 0,
+    kind: 'standard' as const,
+  };
+  const governmentBondPrice = {
+    id: 43,
+    x: 0.96,
+    y: 0.76,
+    label: 'Government bond price',
+    value: 50,
+    kind: 'standard' as const,
+  };
+  const governmentBondQuantity = {
+    id: 44,
+    x: 0.76,
+    y: 0.76,
+    label: 'Government bonds traded',
+    value: 50,
+    kind: 'standard' as const,
+  };
+  const governmentBondMarket = createMarketNode({
+    id: 45,
+    x: 0.86,
+    y: 0.7,
+    label: 'Government bond market',
+    goodName: 'government bonds',
+    currency: 'bond price',
+    demandSlope: 1,
+    supplySlope: 1,
+    demandChokePrice: 100,
+    supplyQuantityAtZero: 0,
+    demandNodeId: bondDemand.id,
+    supplyNodeId: bondSupply.id,
+    priceNodeId: governmentBondPrice.id,
+    quantityNodeId: governmentBondQuantity.id,
+  });
+  const governmentBondInterestRate = {
+    id: 46,
+    x: 0.94,
+    y: 0.9,
+    label: 'Government bond interest rate',
+    value: 50,
+    kind: 'standard' as const,
+  };
+  const deficitInterestPayments = {
+    id: 47,
+    x: 0.74,
+    y: 0.42,
+    label: 'Interest on government deficit',
+    value: 50,
+    kind: 'standard' as const,
+  };
 
   interestRate.label = 'Nominal interest rate';
   moneySupply.label = 'Physical money';
@@ -386,6 +468,17 @@ export function buildGoodsMarketModel(): Graph {
       moneyMarket,
       moneyDemand,
       moneySupplyPolicy,
+      inflation,
+      centralBankInterest,
+      demandForEuro,
+      exchangeRate,
+      bondDemand,
+      bondSupply,
+      governmentBondPrice,
+      governmentBondQuantity,
+      governmentBondMarket,
+      governmentBondInterestRate,
+      deficitInterestPayments,
     ],
     edges: [
       { id: 1, source: demandGoods.id, target: goodsMarket.id, type: 'increment' },
@@ -444,6 +537,22 @@ export function buildGoodsMarketModel(): Graph {
       { id: 50, source: moneySupplyPolicy.id, target: moneyMarket.id, type: 'increment' },
       { id: 51, source: moneyMarket.id, target: interestRate.id, type: 'increment' },
       { id: 52, source: moneyMarket.id, target: moneySupply.id, type: 'increment' },
+      { id: 53, source: price.id, target: inflation.id, type: 'increment' },
+      { id: 54, source: inflation.id, target: centralBankInterest.id, type: 'increment' },
+      { id: 55, source: centralBankInterest.id, target: moneySupplyPolicy.id, type: 'decrement' },
+      { id: 56, source: realInterest.id, target: demandForEuro.id, type: 'increment' },
+      { id: 57, source: exports.id, target: demandForEuro.id, type: 'increment' },
+      { id: 58, source: demandForEuro.id, target: exchangeRate.id, type: 'decrement' },
+      { id: 59, source: exchangeRate.id, target: exports.id, type: 'increment' },
+      { id: 60, source: exchangeRate.id, target: bondDemand.id, type: 'decrement' },
+      { id: 61, source: governmentDeficit.id, target: bondSupply.id, type: 'increment' },
+      { id: 62, source: bondDemand.id, target: governmentBondMarket.id, type: 'increment' },
+      { id: 63, source: bondSupply.id, target: governmentBondMarket.id, type: 'increment' },
+      { id: 64, source: governmentBondMarket.id, target: governmentBondPrice.id, type: 'increment' },
+      { id: 65, source: governmentBondMarket.id, target: governmentBondQuantity.id, type: 'increment' },
+      { id: 66, source: governmentBondPrice.id, target: governmentBondInterestRate.id, type: 'decrement' },
+      { id: 67, source: governmentBondInterestRate.id, target: deficitInterestPayments.id, type: 'increment' },
+      { id: 68, source: governmentDeficit.id, target: deficitInterestPayments.id, type: 'increment' },
     ],
   };
 }
