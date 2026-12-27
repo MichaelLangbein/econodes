@@ -120,7 +120,7 @@ export function initializeRenderer() {
   arrowMarker
     .attr('id', 'arrow')
     .attr('viewBox', '0 0 10 10')
-    .attr('refX', '5')
+    .attr('refX', '10')
     .attr('refY', '5')
     .attr('markerWidth', '6')
     .attr('markerHeight', '6')
@@ -168,6 +168,7 @@ function wayMinusBuffer(graph: Graph, startId: number, targetId: number, buffer:
 export function drawGraph(graph: Graph, root: Selection<SVGGElement, any, SVGSVGElement, any>) {
   const maxVal = Math.max(...graph.nodes.map((n) => n.value));
   const radiusScale = scaleLinear([0, maxVal], [5, 50]).clamp(true);
+  const nodeRadius = (node: Node) => radiusScale(node.value) + (node.kind === 'market' ? 10 : 0);
   const impulseHistory = getImpulseVisualHistory();
 
   const connections = root
@@ -178,11 +179,11 @@ export function drawGraph(graph: Graph, root: Selection<SVGGElement, any, SVGSVG
     .attr('y1', (edge) => yScale(getNodeById(graph, edge.source).y))
     .attr(
       'x2',
-      (edge) => wayMinusBuffer(graph, edge.source, edge.target, radiusScale(getNodeById(graph, edge.target).value)).x,
+      (edge) => wayMinusBuffer(graph, edge.source, edge.target, nodeRadius(getNodeById(graph, edge.target))).x,
     )
     .attr(
       'y2',
-      (edge) => wayMinusBuffer(graph, edge.source, edge.target, radiusScale(getNodeById(graph, edge.target).value)).y,
+      (edge) => wayMinusBuffer(graph, edge.source, edge.target, nodeRadius(getNodeById(graph, edge.target))).y,
     );
   connections
     .enter()
@@ -190,8 +191,14 @@ export function drawGraph(graph: Graph, root: Selection<SVGGElement, any, SVGSVG
     .attr('class', 'connection')
     .attr('x1', (edge) => xScale(getNodeById(graph, edge.source).x))
     .attr('y1', (edge) => yScale(getNodeById(graph, edge.source).y))
-    .attr('x2', (edge) => wayMinusBuffer(graph, edge.source, edge.target, 15).x)
-    .attr('y2', (edge) => wayMinusBuffer(graph, edge.source, edge.target, 15).y)
+    .attr(
+      'x2',
+      (edge) => wayMinusBuffer(graph, edge.source, edge.target, nodeRadius(getNodeById(graph, edge.target))).x,
+    )
+    .attr(
+      'y2',
+      (edge) => wayMinusBuffer(graph, edge.source, edge.target, nodeRadius(getNodeById(graph, edge.target))).y,
+    )
     .attr('stroke', (edge) => edgeImpulseColor(edge.id, impulseHistory))
     .attr('marker-end', 'url(#arrow)')
     .on('click', (_, edge) => updateApp({ type: 'selectEdge', edge }));
@@ -242,12 +249,12 @@ export function drawGraph(graph: Graph, root: Selection<SVGGElement, any, SVGSVG
     .attr('stroke-width', (d) => (d.kind === 'market' ? 2.5 : 1))
     .attr('cx', (d) => xScale(d.x))
     .attr('cy', (d) => yScale(d.y))
-    .attr('r', (d) => radiusScale(d.value) + (d.kind === 'market' ? 10 : 0) + 'px');
+    .attr('r', (d) => nodeRadius(d) + 'px');
   nodes
     .enter()
     .append('circle')
     .attr('class', 'node')
-    .attr('r', (d) => radiusScale(d.value) + (d.kind === 'market' ? 10 : 0) + 'px')
+    .attr('r', (d) => nodeRadius(d) + 'px')
     .attr('fill', (d) => (d.kind === 'market' ? '#dbeafe' : nodeImpulseColor(d.id, impulseHistory)))
     .attr('stroke', (d) => (isSelected(d) ? 'black' : d.kind === 'market' ? '#1d4ed8' : 'none'))
     .attr('stroke-width', (d) => (d.kind === 'market' ? 2.5 : 1))
@@ -438,9 +445,7 @@ function drawLogs() {
     .data(appState.logs)
     .join('p')
     .classed('recent-log', (_, index) => index >= appState.recentLogStart)
-    .style('color', (entry) =>
-      entry.age > 4 ? 'gray' : impulseColors[Math.min(entry.age, impulseColors.length - 1)],
-    )
+    .style('color', (entry) => (entry.age > 4 ? 'gray' : impulseColors[Math.min(entry.age, impulseColors.length - 1)]))
     .text((entry) => entry.message);
 }
 
@@ -452,9 +457,7 @@ function drawScenarios() {
     .join('p')
     .classed('scenario-detected', (scenario) => matchedScenarioIds.has(scenario.id))
     .text((scenario) =>
-      matchedScenarioIds.has(scenario.id)
-        ? `${scenario.name} - occurred`
-        : `${scenario.name} - not yet observed`,
+      matchedScenarioIds.has(scenario.id) ? `${scenario.name} - occurred` : `${scenario.name} - not yet observed`,
     )
     .attr('title', (scenario) => scenario.description);
 }
