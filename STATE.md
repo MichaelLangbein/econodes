@@ -4,7 +4,7 @@
 
 **Stage 1: Domain specification**
 
-No redesign implementation has started. The key initial choices are recorded in `DECISIONS.md`. Next, specify the quarterly euro-area/rest-of-world sectors, stocks and flows, accounting identities, adjustment delays, and scenario assumptions before changing the simulation architecture.
+No redesign implementation has started. A full proposed domain model is drafted in `DOMAIN_SPEC.md`; review and resolve its four open choices before moving to architecture design.
 
 ## Baseline
 
@@ -20,20 +20,22 @@ No redesign implementation has started. The key initial choices are recorded in 
 
 - [x] Get initial decisions on simulation architecture, economy scope, time step, calibration level, and FX quote convention.
 - [x] Record that qualitative/semi-quantitative drivers must remain part of the stock-flow model.
-- [ ] Specify the quarterly euro-area/rest-of-world sector map and boundaries.
-- [ ] Define stocks, flows, units, and accounting identities, including government and foreign debt.
-- [ ] Define the FX quote, balance-of-payments, and trade sign conventions.
-- [ ] Specify adjustment speeds and when each mechanism updates within a quarter.
-- [ ] Define theory/scenario boundaries for contested outcomes.
+- [x] Draft the quarterly euro-area/rest-of-world sector map and boundaries.
+- [x] Draft stocks, flows, units, and accounting identities, including government and foreign debt.
+- [x] Define the FX quote, balance-of-payments, and trade sign conventions.
+- [x] Propose adjustment speeds and within-quarter calculation order.
+- [x] Map backlog phenomena to candidate model mechanisms and acceptance invariants.
+- [x] Get user decisions on aggregation, bank-credit scope, debt detail, and scenario stance.
 - [ ] Review the current model for theory errors and distinguish stocks from flows.
-- [ ] Create the domain map, assumptions, and scenario acceptance criteria.
-- [ ] Select a test approach before implementing the replacement core.
+- [ ] Select a test approach and define architecture acceptance criteria before implementing the replacement core.
 
 ## Session Notes
 
 - Initial planning documents created from the existing `TODO.md` and app structure.
 - User selected a quarterly euro-area model with a rest-of-world sector, illustrative parameters, and a stock-flow core that preserves qualitative/semi-quantitative causal drivers.
 - FX quote selected as foreign-currency units per EUR 1; the existing FX relationship signs must not be carried forward without correction.
+- Drafted `DOMAIN_SPEC.md` with sectors, stocks/flows, accounting identities, FX/trade conventions, adjustment speeds, quarterly calculation order, backlog mapping, and proposed invariants. Needs user review before architecture work.
+- User confirmed aggregate sectors, minimal endogenous bank credit, debt tracking by holder and denomination, and one transparent baseline for contested phenomena. Domain-scope choices are resolved; the next planning work is a theory audit of the existing graph and test/architecture criteria.
 - Prior user-approved feature direction: represent the government-bond mechanism with bond demand/supply, a bond market, price/yield effects, and deficit-interest payments. Validate this mechanism against the redesigned domain model before carrying it forward unchanged.
 
 ## Update Rule

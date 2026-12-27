@@ -16,12 +16,14 @@ Record decisions here with date, status, and consequences. Open questions are no
 - Use quarterly simulation steps.
 - Use illustrative units and parameters in the first version, without presenting it as a calibrated forecasting model.
 - Quote the exchange rate as foreign-currency units per EUR 1. A lower quote means euro depreciation; lower demand for euros should lower the quote and may raise exports.
+- Use aggregate sectors rather than individual agents.
+- Include minimal endogenous bank lending/deposit creation and balance-sheet constraints.
+- Track public debt by holder (domestic/rest of world) and denomination (EUR/foreign currency).
+- Use one transparent baseline for contested outcomes. State assumptions and avoid presenting results as universal; alternate regimes are out of scope unless requested.
 
 ## Open Decisions
 
-### Theory and Scenario Boundaries
-
-Should scenarios show one specified textbook mechanism under stated assumptions, or compare multiple schools/policy responses when outcomes are contested? Recommended: keep a transparent baseline and label alternative assumptions rather than claiming one universal prediction.
+No unresolved decisions from the initial domain-specification review.
 
 ## User Input Log
 
@@ -36,3 +38,8 @@ Should scenarios show one specified textbook mechanism under stated assumptions,
 - User approved a stock-flow model if qualitative and semi-quantitative drivers remain represented, explicitly citing technology increasing goods supply.
 - Selected euro area plus rest of world, quarterly steps, and illustrative rather than calibrated parameters.
 - Selected foreign-currency units per EUR 1 as the FX quote; encode the resulting depreciation/export signs in the new model.
+
+### 2026-12-27: Domain specification review
+
+- Confirmed aggregate sectors, minimal endogenous bank credit/deposit creation, and public debt tracked by holder and currency denomination.
+- Selected one transparent baseline for contested outcomes; assumptions should be explicit and baseline conclusions should not be presented as universal.

@@ -28,6 +28,7 @@ Build a clearer, testable macroeconomics simulation that teaches accepted econom
 - Define the economy's sectors, key stocks and flows, accounting identities, units, and timing assumptions.
 - Specify markets and calculation rules, including policy response, price/wage adjustment, trade, public debt, and housing.
 - Define scenario narratives and expected causal paths.
+- Review `DOMAIN_SPEC.md` with the user and resolve its open scope choices before architecture design.
 - **Exit:** reviewable domain map, equation/relationship list, and testable scenario acceptance criteria.
 
 ### 2. Architecture and model contract
