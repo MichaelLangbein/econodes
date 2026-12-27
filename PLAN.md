@@ -36,6 +36,7 @@ Build a clearer, testable macroeconomics simulation that teaches accepted econom
 - Design the typed model schema and deterministic step/update semantics.
 - Define how equilibrium calculations, delayed adjustment, derived indicators, history, and scenario matching compose.
 - Decide which renderer/state-manager interfaces remain stable and where adapters are needed.
+- Use `AUDIT_AND_ARCHITECTURE.md` as the proposal for architecture and test strategy; confirm it before core implementation.
 - **Exit:** model contract and architecture validated against representative scenarios.
 
 ### 3. Simulation core

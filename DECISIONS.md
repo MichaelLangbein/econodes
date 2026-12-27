@@ -20,6 +20,7 @@ Record decisions here with date, status, and consequences. Open questions are no
 - Include minimal endogenous bank lending/deposit creation and balance-sheet constraints.
 - Track public debt by holder (domestic/rest of world) and denomination (EUR/foreign currency).
 - Use one transparent baseline for contested outcomes. State assumptions and avoid presenting results as universal; alternate regimes are out of scope unless requested.
+- The renderer may be substantially redesigned where it better communicates sectors, stocks/flows, equations, units, and timing.
 
 ## Open Decisions
 
@@ -43,3 +44,8 @@ No unresolved decisions from the initial domain-specification review.
 
 - Confirmed aggregate sectors, minimal endogenous bank credit/deposit creation, and public debt tracked by holder and currency denomination.
 - Selected one transparent baseline for contested outcomes; assumptions should be explicit and baseline conclusions should not be presented as universal.
+
+### 2026-12-27: Audit and architecture planning
+
+- User authorized extensive graph-renderer changes where they improve illustration of the model.
+- Proposed architecture and test criteria are documented in `AUDIT_AND_ARCHITECTURE.md`; user review is required before implementation.

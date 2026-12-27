@@ -10,6 +10,8 @@
 - [PLAN.md](PLAN.md): staged redesign plan and session workflow.
 - [STATE.md](STATE.md): current project baseline, stage, and active tasks.
 - [DECISIONS.md](DECISIONS.md): recorded user input and unresolved design choices.
+- [DOMAIN_SPEC.md](DOMAIN_SPEC.md): proposed economic domain, accounting rules, and timing.
+- [AUDIT_AND_ARCHITECTURE.md](AUDIT_AND_ARCHITECTURE.md): legacy-model audit, proposed architecture, and test criteria.
 - Keep this file as the feature backlog; update it as requirements are clarified and work is completed.
 
 # Current state

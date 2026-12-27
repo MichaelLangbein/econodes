@@ -2,9 +2,9 @@
 
 ## Current Stage
 
-**Stage 1: Domain specification**
+**Stage 2: Architecture and model contract (proposal ready for review)**
 
-No redesign implementation has started. A full proposed domain model is drafted in `DOMAIN_SPEC.md`; review and resolve its four open choices before moving to architecture design.
+No redesign implementation has started. `AUDIT_AND_ARCHITECTURE.md` records the legacy graph audit, proposed simulation/renderer architecture, and acceptance tests. Review this proposal before implementation begins.
 
 ## Baseline
 
@@ -26,16 +26,20 @@ No redesign implementation has started. A full proposed domain model is drafted 
 - [x] Propose adjustment speeds and within-quarter calculation order.
 - [x] Map backlog phenomena to candidate model mechanisms and acceptance invariants.
 - [x] Get user decisions on aggregation, bank-credit scope, debt detail, and scenario stance.
-- [ ] Review the current model for theory errors and distinguish stocks from flows.
-- [ ] Select a test approach and define architecture acceptance criteria before implementing the replacement core.
+- [x] Audit the current model for theory errors and stock/flow issues.
+- [x] Propose the simulation, renderer, and scenario architecture.
+- [x] Define unit, invariant, scenario, UI, and release test criteria.
+- [ ] Get user approval/changes for the proposed architecture before implementation.
 
 ## Session Notes
 
 - Initial planning documents created from the existing `TODO.md` and app structure.
 - User selected a quarterly euro-area model with a rest-of-world sector, illustrative parameters, and a stock-flow core that preserves qualitative/semi-quantitative causal drivers.
 - FX quote selected as foreign-currency units per EUR 1; the existing FX relationship signs must not be carried forward without correction.
-- Drafted `DOMAIN_SPEC.md` with sectors, stocks/flows, accounting identities, FX/trade conventions, adjustment speeds, quarterly calculation order, backlog mapping, and proposed invariants. Needs user review before architecture work.
-- User confirmed aggregate sectors, minimal endogenous bank credit, debt tracking by holder and denomination, and one transparent baseline for contested phenomena. Domain-scope choices are resolved; the next planning work is a theory audit of the existing graph and test/architecture criteria.
+- Drafted `DOMAIN_SPEC.md` with sectors, stocks/flows, accounting identities, FX/trade conventions, adjustment speeds, quarterly calculation order, backlog mapping, and proposed invariants. Core scope choices are recorded in `DECISIONS.md`.
+- User confirmed aggregate sectors, minimal endogenous bank credit, debt tracking by holder and denomination, and one transparent baseline for contested phenomena.
+- Completed the legacy model audit and proposed a decoupled, deterministic quarterly simulation architecture plus Vitest/invariant/scenario/UI acceptance gates in `AUDIT_AND_ARCHITECTURE.md`.
+- User authorized broader graph-renderer redesign where it improves illustration; this is recorded in `DECISIONS.md`.
 - Prior user-approved feature direction: represent the government-bond mechanism with bond demand/supply, a bond market, price/yield effects, and deficit-interest payments. Validate this mechanism against the redesigned domain model before carrying it forward unchanged.
 
 ## Update Rule

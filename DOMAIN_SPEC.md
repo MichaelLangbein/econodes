@@ -113,7 +113,7 @@ Use `q = foreign-currency units per EUR 1`.
 
 - A foreign good priced at `P*` foreign-currency units costs `P*/q` euros before tariffs, margins, and pass-through. A lower `q` therefore raises its euro price.
 - A euro-area good priced at `P` euros costs `q*P` in foreign currency. A lower `q` therefore lowers its foreign-currency price if the euro price is sticky.
-- Export/import volumes respond with delays and elasticities; the exchange rate does not change trade volumes one-for-one in the same instant. Allow a short-run contract/quantity lag (J-curve-like behavior) as an optional scenario assumption.
+- Export/import volumes respond with delays and elasticities; the exchange rate does not change trade volumes one-for-one in the same instant. The baseline includes a short-run contract/quantity lag that can produce a J-curve-like response.
 
 ### FX market drivers
 
@@ -147,15 +147,15 @@ Model euro demand/supply from trade and financial flows. As a first illustrative
 
 Use a distinct adjustment parameter per mechanism. Initial ranges below are illustrative planning values, not empirical estimates or permanent constants.
 
-| Mechanism | Proposed response speed | Notes |
-| --- | --- | --- |
-| FX and traded bond prices/yields | Fast; may update within the quarter | Clear/adjust financial prices using available lagged information; avoid unbounded jumps. |
-| Consumption, export/import volumes, and firm output | Partial response over 1-4 quarters | Expectations, contracts, inventories, and credit cause delays. |
-| Goods prices and imported-cost pass-through | Partial response over 1-4 quarters | Separate cost shocks from demand pressure; pass-through is not necessarily complete. |
-| Employment, wages, and labor-market matching | Slow; roughly 2-8 quarters | Avoid making labor supply/employment jump fully in one step. |
-| Policy rate | Can change each quarter, responding to lagged indicators | Include smoothing and policy/decision lags. |
-| Capital and housing stock | Slow; several quarters to multiple years | Investment/construction flows change capacity/stock gradually. |
-| Technology/productivity trend | Slow baseline, with explicit discrete shocks allowed | A technology shock can shift potential output immediately in the model while adoption/realization may phase in. |
+| Mechanism                                           | Proposed response speed                                  | Notes                                                                                                           |
+| --------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| FX and traded bond prices/yields                    | Fast; may update within the quarter                      | Clear/adjust financial prices using available lagged information; avoid unbounded jumps.                        |
+| Consumption, export/import volumes, and firm output | Partial response over 1-4 quarters                       | Expectations, contracts, inventories, and credit cause delays.                                                  |
+| Goods prices and imported-cost pass-through         | Partial response over 1-4 quarters                       | Separate cost shocks from demand pressure; pass-through is not necessarily complete.                            |
+| Employment, wages, and labor-market matching        | Slow; roughly 2-8 quarters                               | Avoid making labor supply/employment jump fully in one step.                                                    |
+| Policy rate                                         | Can change each quarter, responding to lagged indicators | Include smoothing and policy/decision lags.                                                                     |
+| Capital and housing stock                           | Slow; several quarters to multiple years                 | Investment/construction flows change capacity/stock gradually.                                                  |
+| Technology/productivity trend                       | Slow baseline, with explicit discrete shocks allowed     | A technology shock can shift potential output immediately in the model while adoption/realization may phase in. |
 
 Proposed non-circular quarterly order:
 
@@ -172,7 +172,7 @@ The order is a starting convention. If a feature requires simultaneous clearing,
 
 ## 9. Backlog Phenomena Mapped to the Domain
 
-- **Crowding out:** deficit/issuance may raise real borrowing costs and reduce private investment, conditional on monetary response, slack, credit conditions, and bond demand. Include a variant where monetary accommodation or slack offsets it.
+- **Crowding out:** deficit/issuance may raise real borrowing costs and reduce private investment, conditional on the single baseline's monetary response, slack, credit conditions, and bond demand. State those assumptions; do not add an alternate policy regime to the initial model.
 - **Paradox of thrift:** higher desired household saving reduces consumption; with sticky prices/output adjustment, income may fall so aggregate realized saving need not rise as intended.
 - **QE:** central-bank asset purchase/reserve creation, portfolio-balance/yield channel, and possible credit/demand response. The response is conditional, not guaranteed.
 - **Central-bank policy:** explicit target, lagged inflation/output-gap rule, smoothing, and lower bound; keep policy assumptions inspectable.
@@ -180,7 +180,7 @@ The order is a starting convention. If a feature requires simultaneous clearing,
 - **FX and trade:** quote convention, import/export prices and volumes, current account, external positions, financial flows, and valuation effects.
 - **Inflation:** demand, cost, and wage/expectations channels; show contribution or causal history where feasible.
 - **Stagflation:** supply shock lowers capacity/output while raising costs/prices.
-- **Rate cuts with slack:** compare identical rate changes under different output gaps and capacity constraints; test relative outcomes rather than claim no inflation.
+- **Rate cuts with slack:** under the single baseline rule, test otherwise comparable starting states with different output gaps; test relative outcomes rather than claim no inflation.
 - **Housing:** housing stock/construction, rents, prices, mortgage credit, and household cash-flow/wealth channels.
 
 ## 10. Proposed Acceptance Invariants and Scenario Checks
