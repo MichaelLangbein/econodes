@@ -166,9 +166,10 @@ These are proposed ownership boundaries, not a requirement to create every file 
 
 ### Renderer and interaction
 
-The user has authorized broader renderer changes where they better illustrate the model. Proposed direction:
+The user has authorized broader renderer changes where they better illustrate the model, while retaining the familiar node-and-edge representation of dependencies. Proposed direction:
 
-- Replace the unconstrained force layout as the primary view with a stable sector map: sector swimlanes or grouped regions, visible balance-sheet stocks and period flows, and markets/calculations as explicit components.
+- Replace the unconstrained force layout with a stable, grouped node-edge view: sector regions, visible balance-sheet stocks and period flows, and markets/calculations as explicit components.
+- Stock nodes must communicate stock magnitudes, not appear as unlabeled circles alone. Show exact values and units, with a visual size or other redundant magnitude encoding; keep flows/rates visually distinct. Choose the exact visual treatment with the user when the UI stage begins.
 - Distinguish accounting links, behavioral effects, market-clearing inputs/outputs, policy rules, and qualitative shocks using different line/shape encodings and a legend.
 - Show current value with units and stock/flow/rate role. Display lag and key assumption/equation in a detail panel on selection.
 - Keep a time-step/history view and derived-indicator strip (inflation, output gap, budget balance/debt, external balance, policy rate).
@@ -185,7 +186,7 @@ Use Vitest for deterministic domain/simulation unit tests because the project al
 
 - **Initialization:** all required variables exist with correct units/roles; initial debt, deposits, loans, bond holdings, reserves, and counterpart positions reconcile.
 - **Market calculations:** known fixtures produce expected price/quantity; demand and supply shifts move equilibrium in the stated direction; floor/ceiling and zero-slope cases are explicit; invalid parameters fail predictably.
-- **Accounting:** after each step, GDP components reconcile; asset/liability counterpart balances reconcile; government debt changes by deficit plus explicit adjustments; sector net lending sums to zero; no flow is silently counted twice.
+- **Accounting:** after each step, GDP components reconcile; modeled asset/liability counterparts reconcile; taxes, purchases, transfers, consumption, income, trade payments, bond subscriptions, and holder interest settle through deposits/reserves; fixed investment changes capital stock; public debt changes by the overall deficit plus treasury-deposit changes and explicit adjustments; sector net lending sums to zero as remaining flows are integrated; no flow is silently counted twice.
 - **FX/trade:** under foreign-currency-per-euro quote, lower euro demand lowers `q`; `q` down raises euro import cost and lowers foreign-currency export cost holding local prices fixed; volume responses obey configured lags; final-import changes do not directly change productive capacity.
 - **Debt/inflation:** inflation changes real debt value but not nominal face value; FX revaluation applies only to foreign-currency liabilities; interest expense uses debt stock/effective rate/refinancing schedule, not just the current deficit.
 - **Banking/QE:** new lending creates matching loan assets and deposits; repayments remove both; QE creates matching central-bank asset/liability and bank reserve entries; no automatic one-for-one GDP or CPI jump is asserted.
@@ -213,6 +214,7 @@ Initial scenario coverage: technology/productivity increase; demand shock and ou
 - Advancing one quarter displays one completed transition; undo/history restores a consistent prior state.
 - Scenario progress/highlights derive from actual period traces, not static graph topology alone.
 - The sector map remains navigable at desktop and mobile widths; controls and labels do not overlap; relationship types are distinguishable without color alone.
+- Stock-node values and size encodings match the underlying state and remain understandable without relying on size/color alone.
 - No user-facing workflow can create arbitrary model variables or relationships.
 
 ### Quality gates

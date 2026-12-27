@@ -21,6 +21,7 @@ Record decisions here with date, status, and consequences. Open questions are no
 - Track public debt by holder (domestic/rest of world) and denomination (EUR/foreign currency).
 - Use one transparent baseline for contested outcomes. State assumptions and avoid presenting results as universal; alternate regimes are out of scope unless requested.
 - The renderer may be substantially redesigned where it better communicates sectors, stocks/flows, equations, units, and timing.
+- Retain nodes and edges as the visual representation of dependencies. Stock nodes should also display stock magnitudes; the exact visual design is open and must be discussed with the user when the UI stage begins.
 
 ## Open Decisions
 
@@ -49,3 +50,18 @@ No unresolved decisions from the initial domain-specification review.
 
 - User authorized extensive graph-renderer changes where they improve illustration of the model.
 - Proposed architecture and test criteria are documented in `AUDIT_AND_ARCHITECTURE.md`; user review is required before implementation.
+
+### 2026-12-27: Simulation core stage
+
+- User approved moving on from the architecture proposal to the next stage.
+- First implementation slice is deliberately isolated from the legacy UI: quarterly production adjustment, inventory stock-flow, and GDP identity.
+
+### 2026-12-28: Household/fiscal and future UI direction
+
+- User asked to continue with household consumption and fiscal-budget flows.
+- User prefers keeping nodes and edges for dependencies while showing stock sizes/magnitudes on stock nodes.
+- At the UI stage, ask the user for design decisions again before implementing the renderer redesign.
+
+### 2026-12-28: Model source question
+
+- User asked which economic text informs the model. The current prototype has no single source text or equation-level citations; proposed accounting, stock-flow, macro-behavior, and open-economy references are listed in `DOMAIN_SPEC.md` for review.

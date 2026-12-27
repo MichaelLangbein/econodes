@@ -43,11 +43,25 @@ Build a clearer, testable macroeconomics simulation that teaches accepted econom
 
 - Implement the smallest runnable model slice with state transitions, timing, calculation ordering, validation, and history.
 - Add unit tests for equations, accounting invariants, and step behavior.
+- First vertical slice: deterministic quarterly output adjustment, inventory stock update, and GDP production/expenditure reconciliation.
+- Completed the first vertical slice and a three-quarter demand-recovery trace; focused tests cover adjustment, inventory bounds, identity reconciliation, and deterministic replay.
+- Added sector financial positions, counterpart checks, denomination-aware public debt holdings, and balanced bank-loan creation/repayment.
 - **Exit:** deterministic core tests pass and a basic scenario runs end to end.
+
+### Stage 3 Status
+
+The minimal simulation foundation is complete. Continue with Stage 4 feature slices; do not integrate the domain core into the legacy UI until the core contracts stabilize.
 
 ### 4. Economic feature slices
 
 - Add features in dependency order: production/output and labor; consumption/investment and fiscal policy; money, inflation, and central-bank policy; public debt and bonds; foreign exchange and trade; housing; then cross-effects such as crowding out, paradox of thrift, QE, and stagflation.
+- Start with a production/labor slice: calculate potential output from productive capacity and productivity, then model output/employment adjustment with explicit lags.
+- Implemented the initial Cobb-Douglas capacity and gradual employment/output adjustment slice with tests for technology shifts, lags, inventory bounds, and GDP reconciliation.
+- Implemented gradual nominal wage adjustment from expected inflation and employment pressure, CPI-deflated real wages, labor income, and disposable income with explicit transfers/tax assumptions.
+- Implemented consumption from lagged real disposable income with an MPC and adjustment speed, plus primary/overall budget flows and interest on opening debt.
+- Deficits now draw treasury deposits first and issue matching EUR bonds to household holders; surpluses accumulate treasury deposits. The debt/cash stock identity is tested.
+- Fiscal and private flows now settle through household/firm/rest-of-world deposits, bank reserves, treasury deposits, and central-bank liabilities. Fixed investment updates capital net of depreciation.
+- Next: replace household-only bond issuance with bond-market holder allocation, then add FX-sensitive trade prices and explicit final/intermediate imports.
 - For each slice, document assumptions, implement the mechanism, add focused tests, and update the visual model.
 - **Exit:** every agreed phenomenon has a defined mechanism and regression coverage.
 
@@ -61,6 +75,7 @@ Build a clearer, testable macroeconomics simulation that teaches accepted econom
 ### 6. User experience and integration
 
 - Add fixed model navigation, node search/focus, selection, step controls, history/scenario views, and a concise global-indicator strip.
+- Retain node-edge dependency views while making stock magnitudes visible; ask the user for visual design decisions again when this stage begins.
 - Verify the full flow with desktop and mobile layouts and representative scenario runs.
 - **Exit:** core learning workflow is usable without editing the model graph.
 

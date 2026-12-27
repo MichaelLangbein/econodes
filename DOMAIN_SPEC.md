@@ -16,7 +16,7 @@ Aggregate households, firms, and institutions rather than simulating individual 
 
 - **Stocks:** deposits, government-bond holdings, housing, mortgage/consumer debt, and net worth.
 - **Flows:** labor and property income, distributed profits, transfers, taxes, consumption, housing purchases/rent, saving, and debt service.
-- Consumption depends on disposable income, wealth, credit conditions, and confidence. These are behavioral assumptions, not accounting identities.
+- Consumption depends on disposable income, wealth, credit conditions, and confidence. These are behavioral assumptions, not accounting identities. The first baseline uses autonomous consumption plus a marginal propensity to consume times lagged real disposable income, with partial adjustment; wealth and credit effects are deferred.
 
 ### Euro-area non-financial firms
 
@@ -88,9 +88,15 @@ Production, expenditure, and income measures of GDP must reconcile within the mo
 
 ### Public budget and debt
 
-Define the primary balance as `tax revenue - government purchases - transfers`. Define the overall deficit as `government purchases + transfers + interest paid - tax revenue` (positive means borrowing required). Ignoring valuation changes and other stock-flow adjustments:
+Define the primary balance as `tax revenue - nominal government purchases - transfers`. Define the overall deficit as `nominal government purchases + transfers + interest paid - tax revenue` (positive means borrowing required). In the current single-good slice, nominal government purchases use the CPI index relative to base 100 and an illustrative base price of EUR 1 per real-good unit. Interest is an annual effective rate applied quarterly to opening public debt valued in EUR using the selected FX quote.
 
-`public debt at quarter end = public debt at quarter start + overall deficit`
+The initial financing rule uses treasury deposits before issuing debt: `EUR bond issuance = max(overall deficit - opening treasury deposits, 0)`. Positive budget surpluses accumulate as treasury deposits; debt repayment is not yet modeled. New EUR issuance is provisionally assigned to households and funded by reducing their deposits. Public debt and household bond holdings update together, with the stock identity `change in public debt = overall deficit + change in treasury deposits`, ignoring other stock-flow adjustments.
+
+Fiscal settlement now posts household taxes and bond purchases against household deposits and bank reserves; government purchases credit firm deposits; transfers credit household deposits; and interest is credited by existing bond holder. Government deposits match a central-bank liability. Payments to/from non-central-bank accounts move commercial-bank reserves with the corresponding central-bank reserve liability. Interest on central-bank-held bonds increases central-bank equity and its government counterpart; bank-held bond interest increases bank equity. This replaces the equity plug for treasury cash movements.
+
+Household-only bond placement remains an interim, non-market-clearing rule. Household consumption, fixed investment, exports, and imports are not yet settled through deposits, reserves, and external accounts, so the full sector-wide flow-of-funds closure remains incomplete. Replace the holder rule in the bond-market slice and settle the remaining expenditure/external flows as those features are added.
+
+`public debt at quarter end = public debt at quarter start + overall deficit + change in treasury deposits`
 
 If such adjustments are later modeled, display them explicitly rather than hiding them in the deficit.
 
@@ -123,6 +129,7 @@ Model euro demand/supply from trade and financial flows. As a first illustrative
 
 - Final imports are foreign production consumed/invested in the euro area. They are subtracted in the GDP identity to remove foreign production; their increase does not mechanically destroy domestic productive capacity.
 - Imported intermediate inputs are different: a shortage or higher cost can restrict euro-area firms' production and raise costs. Model this separately through input availability/cost and capacity/price-setting rules.
+- Current single-good settlement is intentionally coarser: household consumption is paid to domestic firms, while aggregate imports are paid by firms to the rest of world and exports are paid by the rest of world to firms. It does not yet allocate imported content among household, investment, and government purchases or apply FX-specific import prices.
 - A falling euro can raise import prices while improving export competitiveness, but net exports, GDP, and inflation depend on volume responses, contract lags, import content, and demand. No universal immediate sign is assumed for every scenario.
 - Higher exports can raise domestic output/income and, with tax-base rules and lags, tax receipts. A smaller trade deficit does not directly create tax revenue by accounting identity.
 
@@ -130,8 +137,15 @@ Model euro demand/supply from trade and financial flows. As a first illustrative
 
 - Keep an output-gap measure: `(real GDP - potential GDP) / potential GDP`, with units/percent shown explicitly.
 - Potential output is determined by productive capital, labor availability, productivity/technology, and critical inputs. Technology improvements shift productive capacity/supply; they are represented even when their size is a qualitative or illustrative shock.
+- For the first illustrative production slice, use a Cobb-Douglas function: `potential output = productivity * capital^capitalShare * laborForce^(1-capitalShare)`. Current employed capacity uses employment in place of labor force. This is a transparent baseline choice, not a claim that the functional form is uniquely correct.
+- Close the capital stock with `ending productive capital = opening capital * (1 - quarterly depreciation rate) + real fixed investment`. Fixed investment is an intra-firm purchase at the aggregate-sector level, so it has no net firm-deposit effect in this slice.
+- Desired employment is the labor required for output targeted at the lesser of net demand and potential output, bounded by labor force. Employment partially adjusts toward that target each quarter; actual output capacity is recalculated from current employment, and output separately adjusts toward the lesser of net demand and current capacity.
+- Inventory investment is the residual `output - (consumption + fixed investment + government purchases + exports - imports)`, so production and expenditure GDP reconcile. A quarter is rejected if satisfying planned demand would require inventories below zero (apart from floating-point noise within tolerance).
 - Separate demand-pull pressure (positive output gap), cost-push pressure (energy/import/intermediate costs and markups), and wage/price-setting pressure (labor tightness, productivity, expectations, and contracts). They may interact; these are model mechanisms, not mutually exclusive labels.
 - Define quarterly inflation from the selected price index. Annualized inflation, if displayed, is a derived indicator; identify it as annualized rather than confusing it with quarter-on-quarter inflation.
+- The initial wage rule targets nominal wage growth at expected quarterly inflation plus an illustrative employment-pressure term: `expected inflation + pressure coefficient * (employment rate - target employment rate)`. Nominal wages partially adjust toward that target each quarter.
+- Treat nominal wage as EUR per employed worker per quarter; labor income is nominal wage times employment. Real wage is nominal wage deflated by the CPI index (base 100). The initial disposable-income calculation is labor income plus non-labor income and transfers, less a flat tax on labor and non-labor income; transfers are untaxed in this simplified slice.
+- Until the price feature slice is implemented, CPI and expected inflation are explicit quarter inputs/parameters. Household income taxes feed current-quarter government revenue and budget balances; taxes, purchases, transfers, consumption, wage/non-labor income, trade payments, issuance, and holder interest now post to the modeled deposit/reserve accounts.
 - A central-bank baseline rule may respond to lagged inflation relative to target and the output gap, with interest-rate smoothing and a lower bound. Lower rates when there is substantial slack can raise output with less near-term price pressure than when capacity is tight; size and timing remain parameter-dependent.
 - Wages, prices, and employment adjust gradually. A supply shock can therefore create stagflation (higher inflation with lower output) without assuming every inflation episode has the same cause.
 
@@ -200,3 +214,14 @@ The order is a starting convention. If a feature requires simultaneous clearing,
 - Include minimal endogenous bank lending/deposit creation and balance-sheet constraints.
 - Track public debt by holder (domestic/rest of world) and currency denomination (EUR/foreign currency).
 - Use a single transparent baseline for contested outcomes. Make assumptions visible and avoid implying that the baseline result is universal; alternative regimes are outside the initial scope unless requested later.
+
+## 12. Source Basis (Proposed)
+
+The current prototype is not drawn from one named economics text, and its illustrative equations have not yet been mapped to citations. Use the following as a source hierarchy for the next model stages:
+
+- **Accounting definitions:** European System of Accounts (ESA 2010) for euro-area sector and national-account conventions, cross-checked against the UN System of National Accounts.
+- **Stock-flow consistency:** Wynne Godley and Marc Lavoie, _Monetary Economics: An Integrated Approach to Credit, Money, Income, Production and Wealth_ (2007), for sector balance sheets, financial counterpart positions, and flow-of-funds discipline.
+- **Behavioral macro baseline:** a standard macro text such as Olivier Blanchard, _Macroeconomics_, for conventional output, consumption, labor, inflation, and policy mechanisms.
+- **Open-economy mechanisms:** Krugman, Obstfeld, and Melitz, _International Economics: Theory and Policy_, for exchange-rate quotes, currency markets, and trade channels.
+
+These references are proposed anchors, not claims that every current formula comes from those works. Record equation-level assumptions and citations when each feature is specified.
